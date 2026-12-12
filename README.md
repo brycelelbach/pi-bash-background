@@ -39,6 +39,10 @@ built-in Ctrl+B cursor-left shortcut untouched. Ctrl+Shift+B remains available
 for manually backgrounding the current process, and the live hint updates to
 show that binding. The option also accepts `true`, `yes`, or `on`.
 
+A `bash` call stays in the foreground for at most 120 seconds before it is moved
+to the background, even when the agent passes a larger `timeout`. Set
+`PI_PATTY_BG_TASKS_MAX_FOREGROUND_SECONDS` to change that maximum.
+
 ## Why You'll Want This
 
 **Blocked sessions are over.** Dev servers, test suites, builds — anything still chugging after 120 seconds gets quietly moved to the background. The agent gets a heads-up and carries on with the next thing instead of staring at a spinner. Want it gone sooner? Background any command by hand, any time.
