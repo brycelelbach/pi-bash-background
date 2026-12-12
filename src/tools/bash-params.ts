@@ -7,7 +7,9 @@ import { Type } from "@earendil-works/pi-ai";
 export const bashParamSchema = Type.Object({
     command: Type.String({ description: "Shell command to run" }),
     timeout: Type.Optional(
-        Type.Number({ description: "Timeout in seconds (default: 120)" })
+        Type.Number({ description: "Seconds to wait in the foreground before the command is moved to the " +
+                "background (default: 120). Values above the configured maximum " +
+                "(120 unless changed) are lowered to it." })
     ),
     run_in_background: Type.Optional(
         Type.Boolean({

@@ -19,6 +19,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import { unlinkSync } from "node:fs";
 import type { BackgroundRegistry } from "../state.ts";
+import { foregroundTimeoutMs } from "../config.ts";
 import {
     DEFAULT_TIMEOUT_MS,
     OUTPUT_PREVIEW_CHARS,
@@ -114,7 +115,7 @@ export function registerBashTool(
             return runForeground({
                 toolCallId,
                 command: p.command,
-                timeoutMs: p.timeout ? p.timeout * 1000 : DEFAULT_TIMEOUT_MS,
+                timeoutMs: foregroundTimeoutMs(p.timeout, DEFAULT_TIMEOUT_MS),
                 signal,
                 onUpdate,
                 ctx: bashCtx,
